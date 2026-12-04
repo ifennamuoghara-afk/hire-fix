@@ -1,0 +1,903 @@
+<body>
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+        <title>Hirefix: verified artisans at your doorstep</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap"
+            rel="stylesheet">
+        <style>
+            :root {
+                --n: #10263f;
+                --o: #ff6a1a;
+                --g: #0f9d6b;
+                --bg: #f4f6f8;
+                --l: #dfe4ea;
+                --m: #5b6b7b
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0
+            }
+
+            body {
+                font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+                background: var(--bg);
+                color: #14212e
+            }
+
+            h1,
+            h2,
+            h3,
+            .logo,
+            .stat b {
+                font-family: "Bricolage Grotesque", system-ui, sans-serif;
+                line-height: 1.15
+            }
+
+            h1 {
+                font-size: clamp(2rem, 7vw, 3.4rem);
+                font-weight: 800
+            }
+
+            h2 {
+                font-size: 1.6rem;
+                margin: 28px 0 14px
+            }
+
+            h3 {
+                font-size: 1.05rem
+            }
+
+            button,
+            input,
+            select,
+            textarea {
+                font: inherit;
+                color: inherit
+            }
+
+            button {
+                cursor: pointer
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--l);
+                border-radius: 10px;
+                background: #fff;
+                margin-top: 4px
+            }
+
+            input[type=checkbox],
+            input[type=radio] {
+                width: auto;
+                margin: 0 8px 0 0
+            }
+
+            label {
+                display: block;
+                font-size: .92rem;
+                margin: 10px 0
+            }
+
+            a {
+                color: inherit
+            }
+
+            :focus-visible {
+                outline: 3px solid var(--o);
+                outline-offset: 2px
+            }
+
+            .wrap {
+                max-width: 1100px;
+                margin: auto;
+                padding: 0 16px
+            }
+
+            header {
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                background: var(--n);
+                color: #fff;
+                padding-top: env(safe-area-inset-top)
+            }
+
+            .hd {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-height: 56px;
+                flex-wrap: wrap
+            }
+
+            .logo {
+                font-size: 1.5rem;
+                font-weight: 800;
+                text-decoration: none
+            }
+
+            .logo b {
+                color: var(--o)
+            }
+
+            .mn {
+                background: 0;
+                border: 0;
+                color: #fff;
+                font-size: 1.6rem;
+                padding: 8px
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                padding: 8px 0 16px;
+                flex-direction: column;
+                gap: 10px
+            }
+
+            nav.open {
+                display: flex
+            }
+
+            nav a,
+            nav summary {
+                text-decoration: none;
+                padding: 8px 0;
+                cursor: pointer;
+                display: block
+            }
+
+            .dd div {
+                display: grid;
+                padding-left: 12px
+            }
+
+            .dd div button {
+                background: 0;
+                border: 0;
+                color: #cfd8e3;
+                text-align: left;
+                padding: 8px 0
+            }
+
+            .b1,
+            .b2,
+            .b3 {
+                border-radius: 10px;
+                padding: 12px 16px;
+                font-weight: 600;
+                border: 2px solid transparent;
+                min-height: 44px
+            }
+
+            .b1 {
+                background: var(--o);
+                color: #fff
+            }
+
+            .b2 {
+                background: var(--n);
+                color: #fff
+            }
+
+            .b3 {
+                background: #fff;
+                border-color: var(--l);
+                color: var(--n)
+            }
+
+            header .b3 {
+                background: transparent;
+                color: #fff;
+                border-color: #4a6483
+            }
+
+            .hero {
+                background: var(--n);
+                color: #fff;
+                padding: 36px 0 44px
+            }
+
+            .hero p {
+                max-width: 560px;
+                margin: 12px 0 20px;
+                color: #cfd8e3
+            }
+
+            .search {
+                display: grid;
+                gap: 10px;
+                background: #fff;
+                color: #14212e;
+                padding: 14px;
+                border-radius: 14px
+            }
+
+            .search input {
+                margin: 0
+            }
+
+            .loc {
+                display: grid;
+                gap: 8px
+            }
+
+            .urg {
+                display: flex;
+                align-items: flex-start;
+                margin-top: 14px;
+                padding: 12px 14px;
+                border: 2px dashed var(--o);
+                border-radius: 12px;
+                background: #ff6a1a22;
+                color: #fff
+            }
+
+            .grid,
+            .grid3 {
+                display: grid;
+                gap: 14px
+            }
+
+            .grid3 {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .cat {
+                background: #fff;
+                border: 1px solid var(--l);
+                border-radius: 14px;
+                padding: 16px;
+                text-align: left;
+                font-weight: 600;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                min-height: 92px
+            }
+
+            .cat span {
+                font-size: 1.7rem
+            }
+
+            .card {
+                background: #fff;
+                border: 1px solid var(--l);
+                border-radius: 14px;
+                padding: 16px;
+                margin-bottom: 14px
+            }
+
+            .grid .card {
+                margin: 0
+            }
+
+            .row {
+                display: flex;
+                gap: 12px;
+                align-items: center
+            }
+
+            .row2 {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                align-items: center;
+                margin: 10px 0
+            }
+
+            .av {
+                flex: none;
+                width: 52px;
+                height: 52px;
+                border-radius: 50%;
+                color: #fff;
+                display: grid;
+                place-items: center;
+                font-weight: 700
+            }
+
+            .mut {
+                color: var(--m);
+                font-size: .9rem
+            }
+
+            .bd {
+                background: #e3f6ee;
+                color: #0a6e4a;
+                border-radius: 99px;
+                padding: 2px 10px;
+                font-size: .8rem;
+                font-weight: 600
+            }
+
+            .bd.em {
+                background: #ffe9dc;
+                color: #b24200
+            }
+
+            .sk {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                margin-bottom: 10px
+            }
+
+            .sk i {
+                font-style: normal;
+                background: var(--bg);
+                border-radius: 8px;
+                padding: 3px 9px;
+                font-size: .82rem
+            }
+
+            .btns {
+                display: flex;
+                gap: 10px;
+                margin-top: 12px
+            }
+
+            .btns>* {
+                flex: 1
+            }
+
+            .hs {
+                display: flex;
+                gap: 14px;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 10px
+            }
+
+            .hs .card {
+                flex: 0 0 82%;
+                scroll-snap-align: start;
+                margin: 0
+            }
+
+            .steps,
+            .trust {
+                display: grid;
+                gap: 14px
+            }
+
+            .steps>div,
+            .trust>div {
+                background: #fff;
+                border-radius: 14px;
+                padding: 18px;
+                border: 1px solid var(--l)
+            }
+
+            .steps b {
+                display: grid;
+                place-items: center;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                background: var(--o);
+                color: #fff;
+                margin-bottom: 8px
+            }
+
+            footer {
+                background: var(--n);
+                color: #cfd8e3;
+                margin-top: 40px;
+                padding: 28px 0 90px;
+                font-size: .92rem
+            }
+
+            footer a {
+                display: inline-block;
+                margin: 0 12px 6px 0
+            }
+
+            .lay {
+                display: grid;
+                gap: 16px
+            }
+
+            .fl {
+                background: #fff;
+                border: 1px solid var(--l);
+                border-radius: 14px;
+                padding: 12px 16px;
+                align-self: start
+            }
+
+            .fl summary {
+                font-weight: 700;
+                padding: 6px 0;
+                cursor: pointer
+            }
+
+            .ck {
+                display: flex;
+                align-items: center
+            }
+
+            .tb {
+                display: flex;
+                gap: 6px;
+                overflow-x: auto;
+                margin: 16px 0
+            }
+
+            .tb button {
+                background: #fff;
+                border: 1px solid var(--l);
+                border-radius: 99px;
+                padding: 10px 16px;
+                white-space: nowrap
+            }
+
+            .tb .on {
+                background: var(--n);
+                color: #fff
+            }
+
+            .cover {
+                height: 110px;
+                border-radius: 14px 14px 0 0
+            }
+
+            .pt {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px
+            }
+
+            .pt div {
+                height: 120px;
+                border-radius: 12px;
+                color: #fff;
+                padding: 8px;
+                font-size: .85rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between
+            }
+
+            .pt b {
+                align-self: flex-start;
+                background: #0007;
+                border-radius: 6px;
+                padding: 2px 8px
+            }
+
+            .bar {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: #fff;
+                border-top: 1px solid var(--l);
+                padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                z-index: 15
+            }
+
+            .bar>div {
+                flex: 1
+            }
+
+            .pr {
+                display: flex;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 10px 0;
+                border-bottom: 1px solid var(--l)
+            }
+
+            .meter {
+                height: 8px;
+                background: var(--l);
+                border-radius: 9px;
+                overflow: hidden;
+                margin-bottom: 8px
+            }
+
+            .meter i {
+                display: block;
+                height: 100%;
+                background: var(--g)
+            }
+
+            .stp {
+                list-style: none;
+                padding: 0;
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 4px;
+                margin: 14px 0;
+                font-size: .7rem;
+                text-align: center
+            }
+
+            .stp li {
+                border-top: 4px solid var(--l);
+                padding-top: 4px;
+                color: var(--m)
+            }
+
+            .stp .on {
+                border-color: var(--g);
+                color: #14212e;
+                font-weight: 600
+            }
+
+            .msgs {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                margin: 10px 0;
+                max-height: 220px;
+                overflow: auto
+            }
+
+            .msgs p {
+                background: var(--bg);
+                padding: 8px 12px;
+                border-radius: 12px;
+                max-width: 82%
+            }
+
+            .msgs .me {
+                align-self: flex-end;
+                background: #ffe9dc
+            }
+
+            .send {
+                display: flex;
+                gap: 8px;
+                margin-top: 8px
+            }
+
+            .send input {
+                margin: 0
+            }
+
+            .rel {
+                background: #fff6ef;
+                border-radius: 12px;
+                padding: 12px;
+                margin-top: 10px
+            }
+
+            .empty {
+                background: #fff;
+                border: 1px dashed var(--l);
+                border-radius: 14px;
+                padding: 18px;
+                color: var(--m)
+            }
+
+            .stat {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                margin-bottom: 14px
+            }
+
+            .stat .card {
+                margin: 0
+            }
+
+            .stat b {
+                display: block;
+                font-size: 1.5rem
+            }
+
+            .opt {
+                border: 1px solid var(--l);
+                border-radius: 10px;
+                padding: 12px;
+                background: #fff;
+                display: flex;
+                align-items: center;
+                margin: 8px 0
+            }
+
+            fieldset {
+                border: 0;
+                padding: 0
+            }
+
+            legend {
+                font-size: .92rem;
+                margin-top: 10px
+            }
+
+            dialog {
+                border: 0;
+                border-radius: 16px;
+                padding: 20px;
+                width: min(92vw, 380px);
+                margin: auto
+            }
+
+            dialog::backdrop {
+                background: #0008
+            }
+
+            #ts {
+                position: fixed;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: 90px;
+                background: var(--n);
+                color: #fff;
+                padding: 10px 16px;
+                border-radius: 99px;
+                z-index: 50;
+                width: max-content;
+                max-width: 90vw
+            }
+
+            @media(min-width:800px) {
+                .mn {
+                    display: none
+                }
+
+                nav,
+                nav.open {
+                    display: flex !important;
+                    flex-direction: row;
+                    align-items: center;
+                    width: auto;
+                    padding: 0;
+                    gap: 18px
+                }
+
+                .dd {
+                    position: relative
+                }
+
+                .dd div {
+                    position: absolute;
+                    background: var(--n);
+                    padding: 8px 14px;
+                    border-radius: 10px;
+                    min-width: 230px
+                }
+
+                .hero {
+                    padding: 70px 0
+                }
+
+                .search {
+                    grid-template-columns: 1fr 1.4fr auto;
+                    align-items: center
+                }
+
+                .loc {
+                    grid-template-columns: 1fr auto
+                }
+
+                .grid3 {
+                    grid-template-columns: repeat(3, 1fr)
+                }
+
+                .grid {
+                    grid-template-columns: repeat(2, 1fr)
+                }
+
+                .lay {
+                    grid-template-columns: 280px 1fr
+                }
+
+                .fl summary {
+                    pointer-events: none
+                }
+
+                .steps,
+                .trust {
+                    grid-template-columns: repeat(3, 1fr)
+                }
+
+                .hs .card {
+                    flex-basis: 300px
+                }
+
+                .stat {
+                    grid-template-columns: repeat(4, 1fr)
+                }
+
+                .pt {
+                    grid-template-columns: repeat(4, 1fr)
+                }
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+                * {
+                    scroll-behavior: auto !important
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <header id="hd"></header>
+        <main id="app"></main>
+        <footer>
+            <div class="wrap">
+                <h3 style="color:#fff">Hirefix</h3>
+                <p>Verified artisans, escrow-protected payments, workmanship guaranteed.</p>
+                <p style="margin:12px 0"><b>Popular cities:</b> Lagos, Abuja, Port Harcourt, Ibadan, Enugu, Kano</p><a
+                    href="#/how">How it works</a><a href="#/artisans">Browse artisans</a><a href="#/"
+                    onclick="jn()">Artisan support</a><a href="#/">Terms of service</a><a href="#/">Privacy</a>
+                <p style="margin-top:8px">Instagram, X, Facebook, WhatsApp</p>
+            </div>
+        </footer>
+        <dialog id="lg">
+            <h3>Log in or sign up</h3><label>Your name<input id="ln" placeholder="e.g. Ada Obi"></label><label>I am
+                joining as<select id="lr">
+                    <option value="customer">A customer who needs an artisan</option>
+                    <option value="artisan">An artisan</option>
+                    <option value="admin">Admin (demo)</option>
+                </select></label>
+            <div class="btns"><button class="b3" onclick="$('#lg').close()">Cancel</button><button class="b1"
+                    onclick="lgin()">Continue</button></div>
+            <p class="mut" style="margin-top:10px">Demo login with no password. Real accounts arrive with the backend.
+            </p>
+        </dialog>
+        <div id="ts" hidden></div>
+        <script>
+            const $ = s => document.querySelector(s), N = n => '₦' + Number(n).toLocaleString('en-NG'), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+            const go = h => location.hash == h ? route() : location.hash = h;
+            const toast = m => { const t = $('#ts'); t.textContent = m; t.hidden = 0; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = 1, 3200) };
+            const T = [['Plumbing', '🔧'], ['Electrical', '⚡'], ['Auto Mechanics', '🚗'], ['Carpentry', '🪚'], ['Welding & Fabrication', '🔥'], ['Painting', '🎨'], ['AC & Appliance Repair', '❄️'], ['Masonry & Tiling', '🧱'], ['Cleaning', '🧹']];
+            const ic = t => (T.find(x => x[0] == t) || [0, '🛠️'])[1];
+            const A = [
+                ['Chinedu Okafor', 'Plumbing', 'Yaba, Lagos', 4.9, 212, 3500, 2500, 1, 8, ['Pipe leakage', 'Water heater', 'Bathroom fitting']],
+                ['Blessing Eze', 'Plumbing', 'Wuse, Abuja', 4.7, 148, 3000, 2200, 1, 5, ['Borehole pumps', 'Drain unblocking', 'Tank install']],
+                ['Emeka Nwosu', 'Electrical', 'Trans-Amadi, Port Harcourt', 4.8, 301, 4000, 3000, 1, 11, ['Socket install', 'Fault tracing', 'Inverter wiring']],
+                ['Tunde Bello', 'Electrical', 'Bodija, Ibadan', 4.5, 96, 3500, 2800, 0, 4, ['Lighting', 'DB boards', 'CCTV wiring']],
+                ['Ibrahim Musa', 'Auto Mechanics', 'Ikeja, Lagos', 4.8, 187, 5000, 3500, 1, 12, ['Engine diagnosis', 'Brake service', 'Gearbox']],
+                ['Samuel Ikpe', 'Auto Mechanics', 'Garki, Abuja', 4.6, 121, 4000, 3000, 1, 7, ['Mobile mechanic', 'Car AC regas', 'Suspension']],
+                ['Oluwaseun Adeyemi', 'Welding & Fabrication', 'Lekki, Lagos', 4.9, 164, 6000, 4000, 1, 14, ['Gates and railings', 'Burglary proof', 'Roof trusses']],
+                ['Peter Amadi', 'Carpentry', 'Independence Layout, Enugu', 4.7, 133, 4500, 3200, 1, 9, ['Wardrobes', 'Doors and frames', 'Roof timber']],
+                ['Grace Uche', 'AC & Appliance Repair', 'Maitama, Abuja', 4.8, 255, 4000, 3000, 1, 6, ['AC gas refill', 'Fridge repair', 'Installation']],
+                ['Daniel Wokoma', 'AC & Appliance Repair', 'Rumuigbo, Port Harcourt', 4.4, 74, 3500, 2600, 0, 3, ['Split units', 'Washing machines', 'Servicing']],
+                ['Joy Nnamdi', 'Painting', 'Surulere, Lagos', 4.6, 109, 5000, 3000, 1, 6, ['Interior', 'POP ceilings', 'Exterior']],
+                ['Kelechi Dike', 'Masonry & Tiling', 'Nasarawa GRA, Kano', 4.7, 142, 5500, 3800, 1, 10, ['Floor tiling', 'Bathroom retile', 'Screeding']]
+            ].map((r, i) => ({ id: i, name: r[0], trade: r[1], area: r[2], rating: r[3], jobs: r[4], callout: r[5], rate: r[6], ver: r[7], exp: r[8], skills: r[9], em: i % 2 == 0 ? 1 : 0, avail: i % 3 != 1 ? 1 : 0 }));
+            const RV = [['Ada O.', 'Arrived on time and fixed it in one visit.'], ['Mr. Bello', 'Fair price and tidy work. Will hire again.'], ['Funke A.', 'Explained the fault clearly before starting.'], ['Chika N.', 'Quick replies on chat and a good finish.']];
+            const ST = ['Pending approval', 'Accepted', 'En route', 'In progress', 'Completed'];
+            let S = {
+                user: null, b: [], saved: [], avail: 1, w: { pend: 0, bal: 45000 }, rc: [['Call-out / inspection', 3500], ['Hourly rate', 2500]], ver: [['Government ID', 0], ['Proof of address', 0], ['Trade certificate', 0]],
+                rq: [{ id: 1, who: 'Ngozi A.', what: 'Burst pipe under kitchen sink', u: 1, s: 'new' }, { id: 2, who: 'Mr. Bassey', what: 'Install 3 sockets and a ceiling fan', u: 0, s: 'new' }, { id: 3, who: 'Halima Y.', what: 'Replace bathroom tap set', u: 0, s: 'new' }],
+                vq: [{ n: 'Tunde Bello', d: 'Government ID', s: 'pending' }, { n: 'Daniel Wokoma', d: 'Trade certificate', s: 'pending' }, { n: 'Joy Nnamdi', d: 'Utility bill', s: 'pending' }],
+                dp: [{ t: 'Customer says tiling is uneven; artisan disagrees', a: 38000, s: 'open' }, { t: 'Customer reports artisan no-show on emergency call', a: 5000, s: 'open' }]
+            };
+            try { Object.assign(S, JSON.parse(localStorage.getItem('hirefix') || '{}')) } catch (e) { }
+            const save = () => { try { localStorage.setItem('hirefix', JSON.stringify(S)) } catch (e) { } };
+            let F = { trade: '', max: 20000, min: 0, today: 0, em: 0, ver: 0, sort: 'rec', loc: '' }, B = { s: 1, d: {}, a: -1 };
+            const av = a => `<span class="av" style="background:hsl(${a.id * 53 % 360} 40% 36%)">${a.name.split(' ').map(w => w[0]).slice(0, 2).join('')}</span>`;
+            const card = a => `<article class="card"><div class="row">${av(a)}<div><h3>${a.name}</h3><p class="mut">${ic(a.trade)} ${a.trade}</p><p class="mut">${a.area}</p></div></div>
+<p class="row2"><b>★ ${a.rating}</b><span class="mut">${a.jobs} jobs done</span>${a.ver ? '<span class="bd">✔ Verified ID</span>' : ''}${a.em ? '<span class="bd em">24/7</span>' : ''}</p>
+<p class="mut">${a.exp} years of experience in ${a.trade.toLowerCase()}</p><p class="sk" style="margin-top:8px">${a.skills.map(s => `<i>${s}</i>`).join('')}</p>
+<p class="mut">From <b>${N(a.callout)}</b> call-out, ${N(a.rate)}/hr</p>
+<div class="btns"><button class="b3" onclick="go('#/artisan/${a.id}')">View profile</button><button class="b1" onclick="go('#/book/${a.id}')">Book now</button></div></article>`;
+            const gate = t => { setTimeout(() => $('#lg').showModal()); return `<div class="wrap"><h2>${t}</h2><p class="empty">Log in to continue. Choose the matching role in the login box.</p></div>` };
+            const dl = () => !S.user ? '' : S.user.r == 'customer' ? '#/dash/customer' : S.user.r == 'artisan' ? '#/dash/artisan' : '#/admin';
+            function hdr() {
+                return `<div class="wrap hd"><a class="logo" href="#/">Hire<b>fix</b></a><button class="mn" aria-label="Menu" onclick="$('#nv').classList.toggle('open')">☰</button>
+<nav id="nv"><details class="dd"><summary>Browse services</summary><div>${T.map(t => `<button onclick="F.trade='${t[0]}';go('#/artisans')">${t[1]} ${t[0]}</button>`).join('')}</div></details><a href="#/how">How it works</a><button class="b1" onclick="jn()">Join as an artisan</button>
+${S.user ? `<a href="${dl()}">${esc(S.user.n.split(' ')[0])}'s dashboard</a><button class="b3" onclick="lo()">Log out</button>` : `<button class="b3" onclick="$('#lg').showModal()">Log in / Sign up</button>`}</nav></div>`
+            }
+            function home() {
+                return `<section class="hero"><div class="wrap"><h1>Verified artisans at your doorstep</h1><p>Book a plumber, electrician, mechanic or welder in minutes. Your payment stays in escrow until the job is done.</p>
+<div class="search"><input id="q" list="tl" placeholder="What do you need? e.g. Plumber" autocomplete="off"><datalist id="tl">${T.map(t => `<option>${t[0]}`).join('')}</datalist>
+<div class="loc"><input id="loc" placeholder="Your area or city"><button type="button" class="b3" onclick="locate()">📍 Use my location</button></div><button class="b1" onclick="find()">Find artisans</button></div>
+<label class="urg"><input type="checkbox" id="em" ${F.em ? 'checked' : ''}><span><b>Need urgent help?</b> 24/7 emergency dispatch for burst pipes, power faults and breakdowns.</span></label></div></section>
+<section class="wrap"><h2>Browse by trade</h2><div class="grid3">${T.map(t => `<button class="cat" onclick="F.trade='${t[0]}';go('#/artisans')"><span>${t[1]}</span>${t[0]}</button>`).join('')}</div></section>
+<section class="wrap" id="how"><h2>How it works</h2><div class="steps"><div><b>1</b><h3>Search and compare</h3><p>Filter by trade, price, rating and location.</p></div><div><b>2</b><h3>Book and pay securely</h3><p>Your money is held in escrow, not sent to the artisan yet.</p></div><div><b>3</b><h3>Job done, then review</h3><p>Approve the work to release payment and rate your artisan.</p></div></div></section>
+<section class="wrap"><h2>Top-rated artisans</h2><div class="hs">${[...A].sort((x, y) => y.rating - x.rating || y.jobs - x.jobs).slice(0, 6).map(card).join('')}</div></section>
+<section class="wrap"><h2>Why customers trust Hirefix</h2><div class="trust"><div><h3>Background-checked</h3><p>Artisans submit government ID, proof of address and trade certificates for review.</p></div><div><h3>Escrow protection</h3><p>Funds are released only after you confirm the job is complete.</p></div><div><h3>Workmanship guarantee</h3><p>Not right? Raise a dispute and our team reviews chat logs and job photos.</p></div></div></section>`}
+            function find() { const v = $('#q').value.trim().toLowerCase(); F.trade = v ? (T.find(t => t[0].toLowerCase().includes(v) || v.includes(t[0].toLowerCase().split(' ')[0])) || [''])[0] : ''; F.loc = $('#loc').value.trim(); F.em = $('#em').checked; go('#/artisans') }
+            function locate() { navigator.geolocation ? navigator.geolocation.getCurrentPosition(() => { $('#loc').value = 'Near me (GPS)' }, () => toast('Location is blocked. Type your area instead.')) : toast('Location is not supported on this device.') }
+            function ar() {
+                return `<div class="wrap"><h2>Find an artisan</h2><div class="lay"><details id="fd" class="fl"><summary>Filters and sort</summary><div oninput="af()">
+<label>Trade<select id="ft"><option value="">All trades</option>${T.map(t => `<option ${F.trade == t[0] ? 'selected' : ''}>${t[0]}</option>`).join('')}</select></label>
+<label>Location<input id="fl" value="${esc(F.loc)}" placeholder="Area or city"></label>
+<label>Max call-out fee: <b id="fv">${N(F.max)}</b><input type="range" id="fm" min="2000" max="20000" step="500" value="${F.max}"></label>
+<label>Minimum rating<select id="fr">${[0, 4, 4.5].map(v => `<option value="${v}" ${F.min == v ? 'selected' : ''}>${v ? v + '+ stars' : 'Any rating'}</option>`).join('')}</select></label>
+<label class="ck"><input type="checkbox" id="fa" ${F.today ? 'checked' : ''}>Available today</label><label class="ck"><input type="checkbox" id="fe" ${F.em ? 'checked' : ''}>Emergency 24/7</label><label class="ck"><input type="checkbox" id="fvv" ${F.ver ? 'checked' : ''}>ID verified only</label>
+<label>Sort by<select id="fs">${[['rec', 'Recommended'], ['rate', 'Highest rated'], ['price', 'Lowest price'], ['jobs', 'Most jobs completed']].map(s => `<option value="${s[0]}" ${F.sort == s[0] ? 'selected' : ''}>${s[1]}</option>`).join('')}</select></label>
+<button class="b3" style="width:100%" onclick="clr()">Clear filters</button></div></details><div><p id="cnt" class="mut" style="margin-bottom:10px"></p><div id="list" class="grid"></div></div></div></div>`}
+            function paint() {
+                const r = A.filter(a => (!F.trade || a.trade == F.trade) && a.callout <= F.max && a.rating >= F.min && (!F.today || a.avail) && (!F.em || a.em) && (!F.ver || a.ver) && (!F.loc || /near me/i.test(F.loc) || a.area.toLowerCase().includes(F.loc.toLowerCase())));
+                r.sort((x, y) => ({ rec: y.rating * Math.log(y.jobs) - x.rating * Math.log(x.jobs), rate: y.rating - x.rating, price: x.callout - y.callout, jobs: y.jobs - x.jobs })[F.sort]);
+                $('#cnt').textContent = r.length + ' artisans found'; $('#list').innerHTML = r.map(card).join('') || `<div class="empty">No artisans match these filters. Raise the price limit or clear the filters.</div>`
+            }
+            function af() { F.trade = $('#ft').value; F.loc = $('#fl').value.trim(); F.max = +$('#fm').value; $('#fv').textContent = N(F.max); F.min = +$('#fr').value; F.today = $('#fa').checked; F.em = $('#fe').checked; F.ver = $('#fvv').checked; F.sort = $('#fs').value; paint() }
+            function clr() { Object.assign(F, { trade: '', max: 20000, min: 0, today: 0, em: 0, ver: 0, sort: 'rec', loc: '' }); route() }
+            function tab(k) { document.querySelectorAll('.tp').forEach((e, i) => e.hidden = i != k); document.querySelectorAll('.tb button').forEach((e, i) => e.classList.toggle('on', i == k)) }
+            function sv(i) { const k = S.saved.indexOf(i); k < 0 ? S.saved.push(i) : S.saved.splice(k, 1); save(); route() }
+            function prof(i) {
+                const a = A[i], c = `hsl(${i * 53 % 360} 40% 36%)`, s = S.saved.includes(i), f = a.name.split(' ')[0];
+                const sv2 = [['Inspection / call-out', a.callout, 'Fixed fee'], ['Standard hourly rate', a.rate, 'Per hour'], [a.skills[0], a.callout * 2 + 2000, 'Fixed price'], [a.skills[1], 'Custom quote', 'Send photos for a quote']];
+                return `<div class="wrap" style="margin-top:16px"><div class="cover" style="background:linear-gradient(120deg,${c},var(--n))"></div><div class="card" style="border-radius:0 0 14px 14px"><div class="row">${av(a)}<div><h2 style="margin:0">${a.name}</h2><p class="mut">${ic(a.trade)} ${a.trade}, ${a.area}</p></div></div>
+<p class="row2"><span class="bd">✔ Phone</span>${a.ver ? '<span class="bd">✔ Government ID</span><span class="bd">✔ Trade certificate</span>' : ''}</p><p><b>★ ${a.rating}</b> <span class="mut">from ${a.jobs} completed jobs. Usually responds in ${10 + i * 3} mins.</span></p></div>
+<div class="tb">${['About and skills', 'Services and pricing', 'Portfolio', 'Reviews'].map((t, k) => `<button class="${k ? '' : 'on'}" onclick="tab(${k})">${t}</button>`).join('')}</div>
+<div class="tp"><div class="card"><h3>About ${f}</h3><p style="margin:8px 0">${a.exp} years of experience in ${a.trade.toLowerCase()}. Brings their own tools and equipment. Covers ${a.area} and areas within 15 km.</p><p class="sk">${a.skills.map(x => `<i>${x}</i>`).join('')}</p></div></div>
+<div class="tp" hidden><div class="card">${sv2.map(r => `<div class="pr"><span>${r[0]}<br><small class="mut">${r[2]}</small></span><b>${typeof r[1] == 'number' ? N(r[1]) : r[1]}</b></div>`).join('')}</div></div>
+<div class="tp" hidden><div class="pt">${[0, 1, 2, 3].map(k => `<div style="background:hsl(${(i * 53 + k * 40) % 360} 35% ${30 + k * 5}%)"><b>${k % 2 ? 'After' : 'Before'}</b>${a.skills[k % 3]}</div>`).join('')}</div></div>
+<div class="tp" hidden><div class="card"><h3>Ratings</h3>${['Punctuality', 'Quality', 'Communication'].map((n, k) => { const v = Math.min(5, +(a.rating + [0, .1, -.2][k]).toFixed(1)); return `<p class="mut">${n}: ${v}</p><div class="meter"><i style="width:${v * 20}%"></i></div>` }).join('')}</div>${[0, 1, 2].map(k => RV[(i + k) % 4]).map(r => `<div class="card"><b>${r[0]}</b> <span class="bd">Verified customer</span><p>${r[1]}</p></div>`).join('')}</div>
+<div class="bar"><div><b>${N(a.callout)}</b><br><small class="mut">call-out fee</small></div><button class="b3" onclick="sv(${i})">${s ? '♥ Saved' : '♡ Save'}</button><button class="b1" onclick="go('#/book/${i}')">Book now</button></div></div>`
+            }
+            function bkv(i) {
+                const a = A[i], d = B.d, s = B.s, t = a.callout + (d.u ? 2000 : 0); let h;
+                if (s == 1) h = `<h2>What needs fixing?</h2><label>Describe the problem<textarea id="bd" rows="4" placeholder="e.g. Water is leaking under the sink since morning">${esc(d.desc || '')}</textarea></label><fieldset><legend>How urgent is it?</legend><label class="opt"><input type="radio" name="u" value="0" ${d.u ? '' : 'checked'}>Standard: pick a time slot</label><label class="opt"><input type="radio" name="u" value="1" ${d.u ? 'checked' : ''}>Emergency: arrives within hours (+${N(2000)})</label></fieldset><label>Photos or video of the fault (up to 3)<input type="file" id="bp" accept="image/*,video/*" multiple onchange="fp()"></label><p id="pn" class="mut">${esc(d.f || 'No files added')}</p>`;
+                else if (s == 2) h = `<h2>When and where?</h2><label>Date<input type="date" id="bt" value="${d.date || ''}" min="${new Date().toISOString().slice(0, 10)}"></label><fieldset><legend>Preferred time</legend>${['Morning', 'Afternoon', 'Evening'].map(x => `<label class="opt"><input type="radio" name="sl" value="${x}" ${(d.slot || 'Morning') == x ? 'checked' : ''}>${x}</label>`).join('')}</fieldset><label>Service address<input id="ba" value="${esc(d.addr || '')}" placeholder="House number, street, landmark"></label>`;
+                else h = `<h2>Review and pay</h2><div class="card"><div class="pr"><span>Call-out / inspection fee</span><b>${N(a.callout)}</b></div>${d.u ? `<div class="pr"><span>Emergency dispatch</span><b>${N(2000)}</b></div>` : ''}<div class="pr"><b>Held in escrow</b><b>${N(t)}</b></div><p class="mut" style="margin-top:10px">${d.date}, ${d.slot}. ${esc(d.addr)}</p></div><div class="rel"><b>Your money is protected.</b><p>Funds are held in escrow and released to ${a.name.split(' ')[0]} only after you confirm the job is complete. Extra work is agreed in chat first.</p><p class="mut">Demo checkout: no real money moves until Paystack is connected.</p></div>`;
+                return `<div class="wrap" style="max-width:640px;margin-top:16px"><p class="mut">Booking ${a.name}: step ${s} of 3</p><div class="meter"><i style="width:${s * 33.3}%"></i></div>${h}<div class="btns">${s > 1 ? '<button class="b3" onclick="bs(-1)">Back</button>' : ''}<button class="b1" onclick="${s < 3 ? `nx(${i})` : `pay(${i})`}">${s < 3 ? 'Continue' : 'Pay ' + N(t) + ' into escrow'}</button></div></div>`
+            }
+            function nx(i) { const d = B.d; if (B.s == 1) { d.desc = $('#bd').value.trim(); d.u = +document.querySelector('[name=u]:checked').value; if (!d.desc) return toast('Describe the problem so the artisan can prepare.') } else { d.date = $('#bt').value; d.slot = document.querySelector('[name=sl]:checked').value; d.addr = $('#ba').value.trim(); if (!d.date || !d.addr) return toast('Add a date and your service address.') } B.s++; route() }
+            const bs = n => { B.s += n; route() };
+            function fp() { const f = [...$('#bp').files]; if (f.length > 3) toast('Only the first 3 files are used.'); B.d.f = f.slice(0, 3).map(x => x.name).join(', '); $('#pn').textContent = B.d.f || 'No files added' }
+            function pay(i) { if (!S.user) return $('#lg').showModal(); const d = B.d; S.b.unshift({ id: Date.now(), aid: i, desc: d.desc, amt: A[i].callout + (d.u ? 2000 : 0), s: 0, m: [], r: 0 }); save(); B = { s: 1, d: {}, a: -1 }; toast('Payment held in escrow. Waiting for the artisan to accept.'); go('#/dash/customer') }
+            function bcard(b) {
+                const a = A[b.aid]; return `<div class="card"><div class="row">${av(a)}<div><h3>${a.name}</h3><p class="mut">${esc(b.desc.slice(0, 80))}</p></div></div><ol class="stp">${ST.map((x, i) => `<li class="${i <= b.s ? 'on' : ''}">${x}</li>`).join('')}</ol>
+${b.s < 4 ? `<button class="b3" onclick="adv(${b.id})">Demo: move job to next status</button>` : `<div class="rel"><p>Work done? Releasing pays ${N(b.amt)} to ${a.name}.</p><label>Rating<select id="rt${b.id}">${[5, 4, 3, 2, 1].map(n => `<option value="${n}">${n} stars</option>`).join('')}</select></label><input id="rc${b.id}" placeholder="Write a short review"><button class="b1" style="width:100%;margin-top:8px" onclick="rel(${b.id})">Approve work and release funds</button></div>`}
+<details style="margin-top:12px"><summary>Chat with ${a.name.split(' ')[0]}</summary><div class="msgs">${b.m.map(m => `<p class="${m.me ? 'me' : ''}">${esc(m.t)}</p>`).join('') || '<p class="mut">Share landmarks, photos or material costs here.</p>'}</div><div class="send"><input id="mi${b.id}" placeholder="Type a message"><button class="b1" onclick="snd(${b.id})">Send</button></div></details></div>`
+            }
+            const gb = id => S.b.find(b => b.id == id);
+            function adv(id) { gb(id).s++; save(); route() }
+            function rel(id) { const b = gb(id); b.r = $('#rt' + id).value; b.s = 5; save(); toast('Funds released. Thanks for your review.'); route() }
+            function rr(id) { route(); const e = $('#mi' + id); e && (e.closest('details').open = true) }
+            function snd(id) { const b = gb(id), v = $('#mi' + id).value.trim(); if (!v) return; b.m.push({ me: 1, t: v }); save(); rr(id); setTimeout(() => { b.m.push({ t: 'Noted. I will confirm shortly.' }); save(); if (location.hash == '#/dash/customer') rr(id) }, 1200) }
+            function cd() {
+                if (!S.user) return gate('Customer dashboard'); const h = S.b.filter(b => b.s == 5);
+                return `<div class="wrap"><h2>Active bookings</h2>${S.b.filter(b => b.s < 5).map(bcard).join('') || '<p class="empty">No active bookings. <a href="#/artisans">Find an artisan</a> to book your first job.</p>'}
+<h2>Saved artisans</h2><div class="grid">${S.saved.map(i => card(A[i])).join('') || '<p class="empty">Tap Save on a profile to rehire in one click.</p>'}</div>
+<h2>Booking history</h2>${h.map(b => `<div class="card row"><span style="flex:1">${A[b.aid].name}: ${N(b.amt)}, rated ${b.r} stars</span><button class="b3" onclick="go('#/book/${b.aid}')">Rehire</button></div>`).join('') || '<p class="empty">Completed jobs appear here.</p>'}</div>`
+            }
+            function ad() {
+                if (!S.user) return gate('Artisan dashboard');
+                return `<div class="wrap"><h2>Artisan dashboard</h2><label class="card ck"><input type="checkbox" ${S.avail ? 'checked' : ''} onchange="S.avail=this.checked;save();toast(S.avail?'You are now available for work':'You are marked busy')"><b>Available for work</b>&nbsp;(switch off when busy)</label>
+<h2>Job requests</h2>${S.rq.map(r => `<div class="card"><b>${r.what}</b> ${r.u ? '<span class="bd em">Emergency</span>' : ''}<p class="mut">${r.who}</p>${r.s == 'new' ? `<div class="send"><input id="qt${r.id}" type="number" placeholder="Custom quote in ₦"><button class="b3" onclick="rq(${r.id},'quote')">Send quote</button></div><div class="btns"><button class="b1" onclick="rq(${r.id},'accepted')">Accept</button><button class="b3" onclick="rq(${r.id},'declined')">Decline</button></div>` : `<span class="bd">${r.s}</span>`}</div>`).join('')}
+<h2>Earnings and wallet</h2><div class="stat"><div class="card"><small class="mut">Pending in escrow</small><b>${N(S.w.pend)}</b></div><div class="card"><small class="mut">Available balance</small><b>${N(S.w.bal)}</b></div></div><button class="b1" onclick="po()">Request bank payout</button>
+<h2>Verification center</h2>${S.ver.map((v, i) => `<div class="card"><b>${v[0]}</b> ${v[1] ? '<span class="bd">Submitted for review</span>' : `<input type="file" onchange="vu(${i})">`}</div>`).join('')}
+<h2>Rate card</h2><div class="card">${S.rc.map(r => `<div class="pr"><span>${esc(r[0])}</span><b>${N(r[1])}</b></div>`).join('')}<div class="send"><input id="rn" placeholder="Service name"><input id="rp" type="number" placeholder="Price ₦"><button class="b2" onclick="ra()">Add</button></div></div></div>`
+            }
+            function rq(id, s) { const r = S.rq.find(x => x.id == id); if (s == 'quote') { const v = $('#qt' + id).value; if (!v) return toast('Enter a quote amount first.'); r.s = 'quote sent: ' + N(v) } else { r.s = s; if (s == 'accepted') S.w.pend += 15000 } save(); route() }
+            function po() { if (!S.w.bal) return toast('No available balance yet.'); toast(N(S.w.bal) + ' payout requested to your bank account.'); S.w.bal = 0; save(); route() }
+            function vu(i) { S.ver[i][1] = 1; save(); toast('Submitted for admin review.'); route() }
+            function ra() { const n = $('#rn').value.trim(), p = +$('#rp').value; if (!n || !p) return toast('Add a service name and a price.'); S.rc.push([n, p]); save(); route() }
+            function adm() {
+                if (!S.user || S.user.r != 'admin') return gate('Admin panel (log in as Admin)');
+                return `<div class="wrap"><h2>Platform analytics</h2><div class="stat"><div class="card"><small class="mut">Total users</small><b>1,284</b></div><div class="card"><small class="mut">Active bookings</small><b>${86 + S.b.filter(b => b.s < 5).length}</b></div><div class="card"><small class="mut">Commission earned (10%)</small><b>${N(2415000)}</b></div><div class="card"><small class="mut">Verified artisans</small><b>312</b></div></div>
+<div class="card"><h3>Top categories</h3>${T.slice(0, 5).map((t, i) => `<p class="mut">${t[0]}</p><div class="meter"><i style="width:${90 - i * 14}%"></i></div>`).join('')}</div>
+<h2>Verification queue</h2>${S.vq.map((v, i) => `<div class="card"><b>${v.n}</b> <span class="mut">${v.d}</span>${v.s == 'pending' ? `<div class="btns"><button class="b2" onclick="vr(${i},'approved')">Approve</button><button class="b3" onclick="vr(${i},'rejected')">Reject</button></div>` : ` <span class="bd">${v.s}</span>`}</div>`).join('')}
+<h2>Disputes</h2>${S.dp.map((d, i) => `<div class="card"><p>${d.t}</p><p class="mut">${N(d.a)} in escrow</p>${d.s == 'open' ? `<div class="btns"><button class="b3" onclick="dr(${i},'refunded to customer')">Refund customer</button><button class="b2" onclick="dr(${i},'released to artisan')">Release to artisan</button></div>` : `<span class="bd">${d.s}</span>`}</div>`).join('')}</div>`
+            }
+            function vr(i, s) { S.vq[i].s = s; save(); route() } function dr(i, s) { S.dp[i].s = s; save(); route() }
+            function lgin() { S.user = { n: $('#ln').value.trim() || 'Guest', r: $('#lr').value }; save(); $('#lg').close(); if (location.hash.startsWith('#/book')) route(); else go(dl()) }
+            function lo() { S.user = null; save(); go('#/') }
+            function jn() { $('#lr').value = 'artisan'; $('#lg').showModal() }
+            function route() {
+                const [p, x] = location.hash.slice(2).split('/'), i = +x; let h;
+                if (p == 'artisans') h = ar(); else if (p == 'artisan' && A[i]) h = prof(i); else if (p == 'book' && A[i]) { if (B.a != i) B = { s: 1, d: {}, a: i }; h = bkv(i) } else if (p == 'dash') h = x == 'artisan' ? ad() : cd(); else if (p == 'admin') h = adm(); else h = home();
+                $('#hd').innerHTML = hdr(); $('#app').innerHTML = h; scrollTo(0, 0); if (p == 'artisans') { paint(); $('#fd').open = innerWidth >= 800 } if (p == 'how') $('#how').scrollIntoView()
+            }
+            addEventListener('hashchange', route); route();
+        </script>
+    </body>
+
+    </html>
